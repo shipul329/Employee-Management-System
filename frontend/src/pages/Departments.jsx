@@ -1,0 +1,7 @@
+import { Building2, Plus, Pencil, Trash2, UsersRound } from 'lucide-react';
+import { PageHeader, Empty } from '../components/ui';
+export default function Departments({departments,admin,openDepartment,openDelete}){
+  return <><PageHeader title="Departments" description="Manage the teams that make up your organization.">{admin&&<button className="button primary" onClick={()=>openDepartment()}><Plus size={18}/> Add department</button>}</PageHeader>
+    {departments.length?<div className="department-grid">{departments.map((d,i)=><article className="department-card" key={d.id}><div className="department-top"><span className={'metric-icon '+['sage','blue','sand','lilac','rose'][i%5]}><Building2 size={23}/></span>{admin&&<div className="row-actions"><button className="icon-button" aria-label={'Edit '+d.name} onClick={()=>openDepartment(d)}><Pencil size={17}/></button><button className="icon-button danger-text" title={d.employeeCount?'Move employees before deleting':'Delete department'} aria-label={'Delete '+d.name} disabled={d.employeeCount>0} onClick={()=>openDelete('department',d)}><Trash2 size={17}/></button></div>}</div><h2>{d.name}</h2><div className="department-count"><UsersRound size={18}/><strong>{d.employeeCount}</strong> {d.employeeCount===1?'employee':'employees'}</div></article>)}</div>:<section className="panel"><Empty title="No departments yet">Create a department to start organizing your employees.</Empty></section>}
+  </>;
+}

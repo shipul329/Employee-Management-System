@@ -1,35 +1,9 @@
 package com.shipul.ems.dto;
-
-public class EmployeeRequest {
-
-    private String name;
-    private String email;
-    private Long departmentId;
-
-    public EmployeeRequest() {
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public Long getDepartmentId() {
-        return departmentId;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setDepartmentId(Long departmentId) {
-        this.departmentId = departmentId;
-    }
-}
+import jakarta.validation.constraints.*;
+import java.time.LocalDate;
+public record EmployeeRequest(@NotBlank @Size(max=100) String name,
+    @NotBlank @Email @Size(max=254) String email,
+    @NotNull @Positive Long departmentId,
+    @NotBlank @Size(max=100) String jobTitle,
+    @NotNull @Pattern(regexp="ACTIVE|ON_LEAVE|INACTIVE") String status,
+    @NotNull @PastOrPresent LocalDate hireDate) {}

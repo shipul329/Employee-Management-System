@@ -1,63 +1,37 @@
 package com.shipul.ems.model;
-
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
-@Table(name = "employees")
+@Table(name="employees")
 public class Employee {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
-
-    @Column(nullable = false)
+    @Column(nullable=false, length=100)
     private String name;
-
-    @Column(nullable = false, unique = true)
+    @Column(nullable=false, unique=true, length=254)
     private String email;
-
-    @ManyToOne
-    @JoinColumn(name = "department_id")
+    @ManyToOne(optional=false)
+    @JoinColumn(name="department_id", nullable=false)
     private Department department;
-
-    public Employee() {
+    @Column(nullable=false, length=100)
+    private String jobTitle;
+    @Column(nullable=false, length=20)
+    private String status;
+    @Column(nullable=false)
+    private LocalDate hireDate;
+    protected Employee() {}
+    public Employee(String name, String email, Department department, String jobTitle, String status, LocalDate hireDate) {
+        update(name,email,department,jobTitle,status,hireDate);
     }
-
-    public Employee(String name, String email, Department department) {
-        this.name = name;
-        this.email = email;
-        this.department = department;
+    public void update(String name, String email, Department department, String jobTitle, String status, LocalDate hireDate) {
+        this.name=name; this.email=email; this.department=department; this.jobTitle=jobTitle; this.status=status; this.hireDate=hireDate;
     }
-
-    public Long getId() {
-        return id;
-    }
- 
-    public String getName() {
-        return name;
-    }
- 
-    public String getEmail() {
-        return email;
-    }
- 
-    public Department getDepartment() {
-        return department;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
- 
-    public void setName(String name) {
-        this.name = name;
-    }
- 
-    public void setEmail(String email) {
-        this.email = email;
-    }
- 
-    public void setDepartment(Department department) {
-        this.department = department;
-    }
+    public Long getId(){return id;}
+    public String getName(){return name;}
+    public String getEmail(){return email;}
+    public Department getDepartment(){return department;}
+    public String getJobTitle(){return jobTitle;}
+    public String getStatus(){return status;}
+    public LocalDate getHireDate(){return hireDate;}
 }
